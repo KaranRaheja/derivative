@@ -1,0 +1,14 @@
+# Manim render outputs
+media/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS / editor / sync
+.DS_Store
+Thumbs.db
+.sync/
