@@ -1,0 +1,196 @@
+{
+  "cues": [
+    {
+      "action": "Create(circle_and_triangle_ABC)",
+      "anchor": {
+        "endWordId": "w_12",
+        "fallbackEndText": "O.",
+        "fallbackStartText": "triangle",
+        "kind": "word_span",
+        "startWordId": "w_4"
+      },
+      "beatId": "b_1",
+      "bindingStatus": "bound",
+      "color": "blue",
+      "desc": "Draw circle with center O and inscribed triangle ABC",
+      "highlightKey": "circle_triangle",
+      "id": "c_1"
+    },
+    {
+      "action": "Indicate(diameter_AB)",
+      "anchor": {
+        "endWordId": "w_22",
+        "fallbackEndText": "center,",
+        "fallbackStartText": "line",
+        "kind": "word_span",
+        "startWordId": "w_14"
+      },
+      "beatId": "b_1",
+      "bindingStatus": "bound",
+      "color": "gold",
+      "desc": "Highlight straight diameter AB passing through center O",
+      "highlightKey": "diameter_ab",
+      "id": "c_2"
+    },
+    {
+      "action": "FadeIn(angle_BAC_label)",
+      "anchor": {
+        "endWordId": "w_29",
+        "fallbackEndText": "2x",
+        "fallbackStartText": "∠BAC",
+        "kind": "word_span",
+        "startWordId": "w_27"
+      },
+      "beatId": "b_1",
+      "bindingStatus": "bound",
+      "color": "coral",
+      "desc": "Mark interior angle BAC with an arc labeled 2x",
+      "highlightKey": "angle_bac",
+      "id": "c_3"
+    },
+    {
+      "action": "FadeIn(angle_ABC_label)",
+      "anchor": {
+        "endWordId": "w_33",
+        "fallbackEndText": "3x.",
+        "fallbackStartText": "∠ABC",
+        "kind": "word_span",
+        "startWordId": "w_31"
+      },
+      "beatId": "b_1",
+      "bindingStatus": "bound",
+      "color": "emerald",
+      "desc": "Mark interior angle ABC with an arc labeled 3x",
+      "highlightKey": "angle_abc",
+      "id": "c_4"
+    },
+    {
+      "action": "Indicate(diameter_AB)",
+      "anchor": {
+        "endWordId": "w_38",
+        "fallbackEndText": "diameter,",
+        "fallbackStartText": "AB",
+        "kind": "word_span",
+        "startWordId": "w_35"
+      },
+      "beatId": "b_2",
+      "bindingStatus": "bound",
+      "color": "gold",
+      "desc": "Pulse diameter AB to anchor the semicircle theorem",
+      "highlightKey": "diameter_ab",
+      "id": "c_5"
+    },
+    {
+      "action": "ShowPassingFlash(chords_AC_BC)",
+      "anchor": {
+        "endWordId": "w_49",
+        "fallbackEndText": "angle.",
+        "fallbackStartText": "angle",
+        "kind": "word_span",
+        "startWordId": "w_40"
+      },
+      "beatId": "b_2",
+      "bindingStatus": "bound",
+      "color": "purple",
+      "desc": "Trace chords AC and BC meeting at point C on the circumference",
+      "highlightKey": "semicircle_theorem",
+      "id": "c_6"
+    },
+    {
+      "action": "Create(right_angle_C)",
+      "anchor": {
+        "endWordId": "w_54",
+        "fallbackEndText": "90°.",
+        "fallbackStartText": "∠ACB",
+        "kind": "word_span",
+        "startWordId": "w_52"
+      },
+      "beatId": "b_2",
+      "bindingStatus": "bound",
+      "color": "purple",
+      "desc": "Draw the 90° right-angle square symbol at vertex C",
+      "highlightKey": "angle_acb",
+      "id": "c_7"
+    },
+    {
+      "action": "Indicate(all_three_angles)",
+      "anchor": {
+        "endWordId": "w_64",
+        "fallbackEndText": "180°.",
+        "fallbackStartText": "interior",
+        "kind": "word_span",
+        "startWordId": "w_56"
+      },
+      "beatId": "b_3",
+      "bindingStatus": "bound",
+      "color": "blue",
+      "desc": "Highlight all three interior angles of triangle ABC and show sum = 180°",
+      "highlightKey": "angle_sum_rule",
+      "id": "c_8"
+    },
+    {
+      "action": "Write(eq_2x_plus_3x_plus_90)",
+      "anchor": {
+        "endWordId": "w_72",
+        "fallbackEndText": "180°.",
+        "fallbackStartText": "2x",
+        "kind": "word_span",
+        "startWordId": "w_66"
+      },
+      "beatId": "b_3",
+      "bindingStatus": "bound",
+      "color": "gold",
+      "desc": "Assemble equation 2x + 3x + 90° = 180° from the labeled angles",
+      "highlightKey": "equation_initial",
+      "id": "c_9"
+    },
+    {
+      "action": "TransformMatchingTex(eq_5x_eq_90)",
+      "anchor": {
+        "endWordId": "w_80",
+        "fallbackEndText": "90°,",
+        "fallbackStartText": "Combine",
+        "kind": "word_span",
+        "startWordId": "w_73"
+      },
+      "beatId": "b_4",
+      "bindingStatus": "bound",
+      "color": "coral",
+      "desc": "Combine 2x + 3x into 5x and subtract 90° from 180° to get 5x = 90°",
+      "highlightKey": "equation_simplified",
+      "id": "c_10"
+    },
+    {
+      "action": "Write(divide_both_sides_by_5)",
+      "anchor": {
+        "endWordId": "w_86",
+        "fallbackEndText": "5.",
+        "fallbackStartText": "divide",
+        "kind": "word_span",
+        "startWordId": "w_82"
+      },
+      "beatId": "b_4",
+      "bindingStatus": "bound",
+      "color": "blue",
+      "desc": "Show division by 5 under both sides of 5x = 90°",
+      "highlightKey": "divide_by_5",
+      "id": "c_11"
+    },
+    {
+      "action": "TransformMatchingTex(eq_x_eq_18)",
+      "anchor": {
+        "endWordId": "w_90",
+        "fallbackEndText": "18°.",
+        "fallbackStartText": "x",
+        "kind": "word_span",
+        "startWordId": "w_88"
+      },
+      "beatId": "b_4",
+      "bindingStatus": "bound",
+      "color": "emerald",
+      "desc": "Reveal final solution x = 18° inside a highlight box",
+      "highlightKey": "final_answer",
+      "id": "c_12"
+    }
+  ]
+}

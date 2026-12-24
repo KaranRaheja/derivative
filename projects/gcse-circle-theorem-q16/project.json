@@ -1,0 +1,20 @@
+{
+  "id": "proj_0f605c7c",
+  "slug": "gcse-circle-theorem-q16",
+  "title": "GCSE Circle Theorem Q16",
+  "subtitle": "",
+  "topic": "Circle Theorems",
+  "lesson": "Angle in a semicircle",
+  "kind": "lesson",
+  "ideaPrompt": "",
+  "referenceAssets": [],
+  "aspect": "16:9",
+  "styleKitId": "classic-dark-math",
+  "visualEffects": {
+    "goldAccent": false,
+    "nudge3x": false,
+    "pulseCircle": false
+  },
+  "spendUsd": 0.0,
+  "updatedAt": "Just now"
+}

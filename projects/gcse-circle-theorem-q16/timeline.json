@@ -1,0 +1,995 @@
+{
+  "chapters": [
+    {
+      "id": "ch_1",
+      "num": "01",
+      "rendererId": "manim",
+      "title": "GCSE Circle Theorem Q16"
+    },
+    {
+      "id": "ch_1798051376651",
+      "num": "2",
+      "rendererId": "skia",
+      "title": "Chapter 2"
+    }
+  ],
+  "beats": [
+    {
+      "activeTakeId": "take_1_1",
+      "approved": false,
+      "chapterId": "ch_1",
+      "handoffMode": "Keep canvas",
+      "id": "b_1",
+      "keep": "",
+      "num": "1.1",
+      "pauseAfter": {
+        "durationSec": 0.8,
+        "kind": "synthetic",
+        "trimOffsetSec": 0
+      },
+      "renderStale": false,
+      "sceneKind": "blank",
+      "startFrom": {
+        "mode": "blank"
+      },
+      "takes": [
+        {
+          "createdAt": "2026-12-23T18:41:36.430908210+00:00",
+          "durationSec": 11.88,
+          "id": "take_1_1",
+          "label": "Synthetic draft",
+          "lufs": -16,
+          "source": "tts"
+        }
+      ],
+      "text": "Look closely at triangle ABC inscribed inside a circle with center O. The line AB is a straight diameter through the center, and we are given ∠BAC = 2x and ∠ABC = 3x.",
+      "title": "01 Read the problem",
+      "voiceSource": "tts"
+    },
+    {
+      "activeTakeId": "take_2_1",
+      "approved": false,
+      "chapterId": "ch_1",
+      "handoffMode": "Keep canvas",
+      "id": "b_2",
+      "keep": "",
+      "num": "1.2",
+      "pauseAfter": {
+        "durationSec": 1,
+        "kind": "synthetic",
+        "trimOffsetSec": 0
+      },
+      "renderStale": false,
+      "sceneKind": "blank",
+      "startFrom": {
+        "fromBeatId": "b_1",
+        "mode": "continue"
+      },
+      "takes": [
+        {
+          "createdAt": "2026-12-23T18:41:36.430908210+00:00",
+          "durationSec": 7.56,
+          "id": "take_2_1",
+          "label": "Synthetic draft",
+          "lufs": -16,
+          "source": "tts"
+        }
+      ],
+      "text": "Because AB is a diameter, the angle subtended at the circumference must be a right angle. That means ∠ACB = 90°.",
+      "title": "02 Spot the semicircle theorem",
+      "voiceSource": "tts"
+    },
+    {
+      "activeTakeId": "take_3_1",
+      "approved": false,
+      "chapterId": "ch_1",
+      "handoffMode": "Keep canvas",
+      "id": "b_3",
+      "keep": "",
+      "num": "1.3",
+      "pauseAfter": {
+        "durationSec": 0.7,
+        "kind": "synthetic",
+        "trimOffsetSec": 0
+      },
+      "renderStale": false,
+      "sceneKind": "blank",
+      "startFrom": {
+        "fromBeatId": "b_2",
+        "mode": "continue"
+      },
+      "takes": [
+        {
+          "createdAt": "2026-12-23T18:41:36.430908210+00:00",
+          "durationSec": 6.48,
+          "id": "take_3_1",
+          "label": "Synthetic draft",
+          "lufs": -16,
+          "source": "tts"
+        }
+      ],
+      "text": "The interior angles of any triangle add up to 180°. So 2x + 3x + 90° = 180°.",
+      "title": "03 Build the equation",
+      "voiceSource": "tts"
+    },
+    {
+      "activeTakeId": "take_4_1",
+      "approved": false,
+      "chapterId": "ch_1",
+      "handoffMode": "Keep canvas",
+      "id": "b_4",
+      "keep": "",
+      "num": "1.4",
+      "pauseAfter": {
+        "durationSec": 0.9,
+        "kind": "synthetic",
+        "trimOffsetSec": 0
+      },
+      "renderStale": false,
+      "sceneKind": "blank",
+      "startFrom": {
+        "fromBeatId": "b_3",
+        "mode": "continue"
+      },
+      "takes": [
+        {
+          "createdAt": "2026-12-23T18:41:36.430908210+00:00",
+          "durationSec": 6.48,
+          "id": "take_4_1",
+          "label": "Synthetic draft",
+          "lufs": -16,
+          "source": "tts"
+        }
+      ],
+      "text": "Combine like terms to get 5x = 90°, then divide both sides by 5. So x = 18°.",
+      "title": "04 Solve for x",
+      "voiceSource": "tts"
+    },
+    {
+      "activeTakeId": "take_b_1798051376651",
+      "approved": false,
+      "chapterId": "ch_1798051376651",
+      "handoffMode": "Clean cut",
+      "id": "b_1798051376651",
+      "keep": "New canvas",
+      "num": "05",
+      "pauseAfter": {
+        "durationSec": 0.5,
+        "kind": "synthetic",
+        "trimOffsetSec": 0
+      },
+      "renderStale": true,
+      "sceneKind": "blank",
+      "startFrom": {
+        "mode": "blank"
+      },
+      "takes": [
+        {
+          "createdAt": "Now",
+          "durationSec": 2.5,
+          "id": "take_b_1798051376651",
+          "label": "Kokoro TTS",
+          "lufs": -16,
+          "source": "tts"
+        }
+      ],
+      "text": "Replace this line with narration for the new chapter.",
+      "title": "Opening Beat",
+      "voiceSource": "tts"
+    }
+  ],
+  "words": [
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "Look",
+      "end": 0.36,
+      "id": "w_1",
+      "spokenText": "Look",
+      "start": 0
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "closely",
+      "end": 0.72,
+      "id": "w_2",
+      "spokenText": "closely",
+      "start": 0.36
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "at",
+      "end": 1.08,
+      "id": "w_3",
+      "spokenText": "at",
+      "start": 0.72
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "triangle",
+      "end": 1.44,
+      "id": "w_4",
+      "spokenText": "triangle",
+      "start": 1.08
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "ABC",
+      "end": 1.8,
+      "id": "w_5",
+      "spokenText": "ABC",
+      "start": 1.44
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "inscribed",
+      "end": 2.16,
+      "id": "w_6",
+      "spokenText": "inscribed",
+      "start": 1.8
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "inside",
+      "end": 2.52,
+      "id": "w_7",
+      "spokenText": "inside",
+      "start": 2.16
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "a",
+      "end": 2.88,
+      "id": "w_8",
+      "spokenText": "a",
+      "start": 2.52
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "circle",
+      "end": 3.24,
+      "id": "w_9",
+      "spokenText": "circle",
+      "start": 2.88
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "with",
+      "end": 3.6,
+      "id": "w_10",
+      "spokenText": "with",
+      "start": 3.24
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "center",
+      "end": 3.96,
+      "id": "w_11",
+      "spokenText": "center",
+      "start": 3.6
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "O.",
+      "end": 4.32,
+      "id": "w_12",
+      "spokenText": "O.",
+      "start": 3.96
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "The",
+      "end": 4.68,
+      "id": "w_13",
+      "spokenText": "The",
+      "start": 4.32
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "line",
+      "end": 5.04,
+      "id": "w_14",
+      "spokenText": "line",
+      "start": 4.68
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "AB",
+      "end": 5.4,
+      "id": "w_15",
+      "spokenText": "AB",
+      "start": 5.04
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "is",
+      "end": 5.76,
+      "id": "w_16",
+      "spokenText": "is",
+      "start": 5.4
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "a",
+      "end": 6.12,
+      "id": "w_17",
+      "spokenText": "a",
+      "start": 5.76
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "straight",
+      "end": 6.48,
+      "id": "w_18",
+      "spokenText": "straight",
+      "start": 6.12
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "diameter",
+      "end": 6.84,
+      "id": "w_19",
+      "spokenText": "diameter",
+      "start": 6.48
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "through",
+      "end": 7.2,
+      "id": "w_20",
+      "spokenText": "through",
+      "start": 6.84
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "the",
+      "end": 7.56,
+      "id": "w_21",
+      "spokenText": "the",
+      "start": 7.2
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "center,",
+      "end": 7.92,
+      "id": "w_22",
+      "spokenText": "center,",
+      "start": 7.56
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "and",
+      "end": 8.28,
+      "id": "w_23",
+      "spokenText": "and",
+      "start": 7.92
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "we",
+      "end": 8.64,
+      "id": "w_24",
+      "spokenText": "we",
+      "start": 8.28
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "are",
+      "end": 9,
+      "id": "w_25",
+      "spokenText": "are",
+      "start": 8.64
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "given",
+      "end": 9.36,
+      "id": "w_26",
+      "spokenText": "given",
+      "start": 9
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "∠BAC",
+      "end": 9.72,
+      "id": "w_27",
+      "spokenText": "∠BAC",
+      "start": 9.36
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "=",
+      "end": 10.08,
+      "id": "w_28",
+      "spokenText": "=",
+      "start": 9.72
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "2x",
+      "end": 10.44,
+      "id": "w_29",
+      "spokenText": "2x",
+      "start": 10.08
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "and",
+      "end": 10.8,
+      "id": "w_30",
+      "spokenText": "and",
+      "start": 10.44
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "∠ABC",
+      "end": 11.16,
+      "id": "w_31",
+      "spokenText": "∠ABC",
+      "start": 10.8
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "=",
+      "end": 11.52,
+      "id": "w_32",
+      "spokenText": "=",
+      "start": 11.16
+    },
+    {
+      "beatId": "b_1",
+      "confidence": 1,
+      "displayText": "3x.",
+      "end": 11.88,
+      "id": "w_33",
+      "spokenText": "3x.",
+      "start": 11.52
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "Because",
+      "end": 13.04,
+      "id": "w_34",
+      "spokenText": "Because",
+      "start": 12.68
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "AB",
+      "end": 13.4,
+      "id": "w_35",
+      "spokenText": "AB",
+      "start": 13.04
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "is",
+      "end": 13.76,
+      "id": "w_36",
+      "spokenText": "is",
+      "start": 13.4
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "a",
+      "end": 14.12,
+      "id": "w_37",
+      "spokenText": "a",
+      "start": 13.76
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "diameter,",
+      "end": 14.48,
+      "id": "w_38",
+      "spokenText": "diameter,",
+      "start": 14.12
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "the",
+      "end": 14.84,
+      "id": "w_39",
+      "spokenText": "the",
+      "start": 14.48
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "angle",
+      "end": 15.2,
+      "id": "w_40",
+      "spokenText": "angle",
+      "start": 14.84
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "subtended",
+      "end": 15.56,
+      "id": "w_41",
+      "spokenText": "subtended",
+      "start": 15.2
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "at",
+      "end": 15.92,
+      "id": "w_42",
+      "spokenText": "at",
+      "start": 15.56
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "the",
+      "end": 16.28,
+      "id": "w_43",
+      "spokenText": "the",
+      "start": 15.92
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "circumference",
+      "end": 16.64,
+      "id": "w_44",
+      "spokenText": "circumference",
+      "start": 16.28
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "must",
+      "end": 17,
+      "id": "w_45",
+      "spokenText": "must",
+      "start": 16.64
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "be",
+      "end": 17.36,
+      "id": "w_46",
+      "spokenText": "be",
+      "start": 17
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "a",
+      "end": 17.72,
+      "id": "w_47",
+      "spokenText": "a",
+      "start": 17.36
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "right",
+      "end": 18.08,
+      "id": "w_48",
+      "spokenText": "right",
+      "start": 17.72
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "angle.",
+      "end": 18.44,
+      "id": "w_49",
+      "spokenText": "angle.",
+      "start": 18.08
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "That",
+      "end": 18.8,
+      "id": "w_50",
+      "spokenText": "That",
+      "start": 18.44
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "means",
+      "end": 19.16,
+      "id": "w_51",
+      "spokenText": "means",
+      "start": 18.8
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "∠ACB",
+      "end": 19.52,
+      "id": "w_52",
+      "spokenText": "∠ACB",
+      "start": 19.16
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "=",
+      "end": 19.88,
+      "id": "w_53",
+      "spokenText": "=",
+      "start": 19.52
+    },
+    {
+      "beatId": "b_2",
+      "confidence": 1,
+      "displayText": "90°.",
+      "end": 20.24,
+      "id": "w_54",
+      "spokenText": "90°.",
+      "start": 19.88
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "The",
+      "end": 21.6,
+      "id": "w_55",
+      "spokenText": "The",
+      "start": 21.24
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "interior",
+      "end": 21.96,
+      "id": "w_56",
+      "spokenText": "interior",
+      "start": 21.6
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "angles",
+      "end": 22.32,
+      "id": "w_57",
+      "spokenText": "angles",
+      "start": 21.96
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "of",
+      "end": 22.68,
+      "id": "w_58",
+      "spokenText": "of",
+      "start": 22.32
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "any",
+      "end": 23.04,
+      "id": "w_59",
+      "spokenText": "any",
+      "start": 22.68
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "triangle",
+      "end": 23.4,
+      "id": "w_60",
+      "spokenText": "triangle",
+      "start": 23.04
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "add",
+      "end": 23.76,
+      "id": "w_61",
+      "spokenText": "add",
+      "start": 23.4
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "up",
+      "end": 24.12,
+      "id": "w_62",
+      "spokenText": "up",
+      "start": 23.76
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "to",
+      "end": 24.48,
+      "id": "w_63",
+      "spokenText": "to",
+      "start": 24.12
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "180°.",
+      "end": 24.84,
+      "id": "w_64",
+      "spokenText": "180°.",
+      "start": 24.48
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "So",
+      "end": 25.2,
+      "id": "w_65",
+      "spokenText": "So",
+      "start": 24.84
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "2x",
+      "end": 25.56,
+      "id": "w_66",
+      "spokenText": "2x",
+      "start": 25.2
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "+",
+      "end": 25.92,
+      "id": "w_67",
+      "spokenText": "+",
+      "start": 25.56
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "3x",
+      "end": 26.28,
+      "id": "w_68",
+      "spokenText": "3x",
+      "start": 25.92
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "+",
+      "end": 26.64,
+      "id": "w_69",
+      "spokenText": "+",
+      "start": 26.28
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "90°",
+      "end": 27,
+      "id": "w_70",
+      "spokenText": "90°",
+      "start": 26.64
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "=",
+      "end": 27.36,
+      "id": "w_71",
+      "spokenText": "=",
+      "start": 27
+    },
+    {
+      "beatId": "b_3",
+      "confidence": 1,
+      "displayText": "180°.",
+      "end": 27.72,
+      "id": "w_72",
+      "spokenText": "180°.",
+      "start": 27.36
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "Combine",
+      "end": 28.78,
+      "id": "w_73",
+      "spokenText": "Combine",
+      "start": 28.42
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "like",
+      "end": 29.14,
+      "id": "w_74",
+      "spokenText": "like",
+      "start": 28.78
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "terms",
+      "end": 29.5,
+      "id": "w_75",
+      "spokenText": "terms",
+      "start": 29.14
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "to",
+      "end": 29.86,
+      "id": "w_76",
+      "spokenText": "to",
+      "start": 29.5
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "get",
+      "end": 30.22,
+      "id": "w_77",
+      "spokenText": "get",
+      "start": 29.86
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "5x",
+      "end": 30.58,
+      "id": "w_78",
+      "spokenText": "5x",
+      "start": 30.22
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "=",
+      "end": 30.94,
+      "id": "w_79",
+      "spokenText": "=",
+      "start": 30.58
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "90°,",
+      "end": 31.3,
+      "id": "w_80",
+      "spokenText": "90°,",
+      "start": 30.94
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "then",
+      "end": 31.66,
+      "id": "w_81",
+      "spokenText": "then",
+      "start": 31.3
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "divide",
+      "end": 32.02,
+      "id": "w_82",
+      "spokenText": "divide",
+      "start": 31.66
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "both",
+      "end": 32.38,
+      "id": "w_83",
+      "spokenText": "both",
+      "start": 32.02
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "sides",
+      "end": 32.74,
+      "id": "w_84",
+      "spokenText": "sides",
+      "start": 32.38
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "by",
+      "end": 33.1,
+      "id": "w_85",
+      "spokenText": "by",
+      "start": 32.74
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "5.",
+      "end": 33.46,
+      "id": "w_86",
+      "spokenText": "5.",
+      "start": 33.1
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "So",
+      "end": 33.82,
+      "id": "w_87",
+      "spokenText": "So",
+      "start": 33.46
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "x",
+      "end": 34.18,
+      "id": "w_88",
+      "spokenText": "x",
+      "start": 33.82
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "=",
+      "end": 34.54,
+      "id": "w_89",
+      "spokenText": "=",
+      "start": 34.18
+    },
+    {
+      "beatId": "b_4",
+      "confidence": 1,
+      "displayText": "18°.",
+      "end": 34.9,
+      "id": "w_90",
+      "spokenText": "18°.",
+      "start": 34.54
+    }
+  ],
+  "pronunciationDict": [],
+  "nextWordSeq": 91
+}
