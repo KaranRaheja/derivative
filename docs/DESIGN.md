@@ -6,7 +6,7 @@
 
 ## 1. Overview & Design Principles
 
-- **Strictly personal local studio inside `derivative`**: Lives alongside the existing Skia engine (`animator/`) and reference scenes (`scenes/question_16.py`, `scenes/alternate_angle.py`, `CircleTheorems/`, `AngleTheorems/`, `Indices/`) in one repository.
+- **Strictly personal local studio inside `derivative`**: Lives alongside the existing Skia engine (`animator/`) and reference scenes (`scenes/question_16.py`, `scenes/alternate_angle.py`, `Indices/`) in one repository. The older circle and angle theorem Manim scripts are archived locally in `projects/archived-manim/`, which git ignores.
 - **Storyboard-first human + LLM co-authoring**: A hybrid studio combining interactive beat cards, an audio-synced waveform timeline and video preview, beat-scoped LLM chat, spatial frame annotations, and full read/edit code access.
 - **Start LLM-driven, graduate into deterministic tools**: Ship essential mechanical controls (drag beat boundaries, split/merge beats, audio scrubbing) alongside an extensible Tool & Skill Registry (`registry/`) so repeated LLM edits can later be promoted into 1-click deterministic tools and reusable storyboard templates.
 - **Pure-Rust backend, on-demand lifecycle**: Run as a `localhost` web app you launch when making videos and shut down cleanly when idle (no background daemons). Structured from day 1 as a Cargo workspace (`studio-core` library + `studio-server` Axum/Tokio binary) so wrapping into a Tauri v2 desktop app later reuses `studio-core` with zero rewrite.
@@ -49,8 +49,6 @@ flowchart TD
 derivative/
 ├── animator/                          # Existing Skia animation engine (enhanced in M0)
 ├── scenes/                            # Existing Skia reference scenes (question_16.py, alternate_angle.py)
-├── CircleTheorems/                    # Existing legacy Manim scripts (style/API references)
-├── AngleTheorems/                     # Existing legacy Manim scripts
 ├── Indices/                           # Existing legacy Manim scripts
 ├── pyproject.toml                     # Main Python 3.14 uv workspace for animator/
 ├── uv.lock
@@ -76,7 +74,8 @@ derivative/
 ├── registry/
 │   ├── templates/                     # Reusable Storyboard Templates / Skills
 │   └── tools/                         # (M6) Promoted deterministic 1-click tools (UI + LLM callable)
-└── projects/
+└── projects/                          # Local only (git-ignored)
+    ├── archived-manim/                # Legacy CircleTheorems/ and AngleTheorems/ Manim scripts
     └── <slug>/                        # One folder per video project
         ├── project.json
         ├── timeline.json
@@ -445,7 +444,7 @@ The plugin streams NDJSON events to `stdout`:
 | Plugin | Runtime Environment | Key Capabilities | Notes |
 | --- | --- | --- | --- |
 | `skia` (`animator/`) | Main repo `.venv` (Python 3.14, `uv`) | Fast `preview_range`, direct PNG keyframes, RGBA `.mov`, custom dimensions | Fastest iteration loop; Computer Modern mathtext via matplotlib (no LaTeX required) |
-| `manim` | Isolated `plugins/renderers/manim/.venv` (Python 3.12, `uv`) | Full Manim CE library (3D, axes, graphs, morphs), keyframes, optional transparent `.mov` | Supports `Text`/SVG math immediately; optional plugin-scoped portable TinyTeX enables full `MathTex` for existing `CircleTheorems/` scripts without global installs |
+| `manim` | Isolated `plugins/renderers/manim/.venv` (Python 3.12, `uv`) | Full Manim CE library (3D, axes, graphs, morphs), keyframes, optional transparent `.mov` | Supports `Text`/SVG math immediately; optional plugin-scoped portable TinyTeX enables full `MathTex` for existing `projects/archived-manim/CircleTheorems/` scripts without global installs |
 | Future (`remotion`, `canvas`, `threejs`, `rust`) | Plugin-scoped `node_modules/` or Cargo target | Must emit `done`/`error` NDJSON matching contract | Declares its own `prompt_docs` and `reference_examples` so the LLM writes idiomatic code automatically |
 
 ---
@@ -586,7 +585,7 @@ Each milestone delivers a runnable, verifiable vertical slice. The runnable Reac
 | Milestone | Scope & Deliverables | Exit Verification Criteria |
 | --- | --- | --- |
 | **M2 — GPU Speech Worker (RTX 2070), Multi-Take Recording & Smart Audio Swap** | Build `plugins/speech/` isolated Python 3.12 `uv` worker (WhisperX STT + forced alignment + Kokoro/Piper scratch TTS) + Rust cloud API fallback. Add waveform extraction, spoken-form math pronunciation dictionary, per-beat multi-take recording (`-16 LUFS` normalization), non-destructive pause trims, drag/split/merge beat timing, and Smart Audio Swap timing diff. | Upload a voiceover, voice+script, and script-only project end to end; `nvidia-smi` returns to idle VRAM after worker exits; switching takes and applying Smart Audio Swap updates `timeline.json` atomically with visual diff and zero unnecessary LLM calls. |
-| **M3 — Manim Plugin, Multi-Aspect `9:16` Forking & Storyboard Templates** | Ship `plugins/renderers/manim/` (isolated Python 3.12 `uv` venv, `Text`/SVG math + optional portable TinyTeX for legacy `CircleTheorems/` scripts) using the same `renderer.toml` NDJSON contract. Add `16:9` ↔ `9:16` variant forking sharing audio and `timeline.json`, plus `registry/templates/` save/apply. | Render a chapter with both Skia and Manim plugins; fork a chapter to `9:16` vertical and confirm stacked layout renders cleanly without altering the `16:9` variant; save and reapply a Storyboard Template to a new project. |
+| **M3 — Manim Plugin, Multi-Aspect `9:16` Forking & Storyboard Templates** | Ship `plugins/renderers/manim/` (isolated Python 3.12 `uv` venv, `Text`/SVG math + optional portable TinyTeX for legacy `projects/archived-manim/CircleTheorems/` scripts) using the same `renderer.toml` NDJSON contract. Add `16:9` ↔ `9:16` variant forking sharing audio and `timeline.json`, plus `registry/templates/` save/apply. | Render a chapter with both Skia and Manim plugins; fork a chapter to `9:16` vertical and confirm stacked layout renders cleanly without altering the `16:9` variant; save and reapply a Storyboard Template to a new project. |
 | **M4 — Live Style Studio (Disk Kits + Vision Extraction) & Full Export Pipeline** | Back Style Studio with versioned on-disk `styles/<style_id>/style.json` kits, live `16:9`/`9:16` preview rendering, and LLM vision extraction from uploaded inspiration images. Complete the Export Drawer supporting custom dimensions, resolution/FPS presets, muxed MP4, transparent RGBA `.mov` overlay, per-chapter video files, and synced SRT/VTT captions. | Create and version a new Style Kit from an inspiration image and apply it to a chapter render; export muxed MP4, transparent `.mov`, per-chapter outputs, and aligned SRT/VTT captions cleanly. |
 | **M5 — Deterministic Tool Registry & Tauri v2 Desktop Shell** | Populate `registry/tools/` by graduating repeated mechanical edits discovered during real video production into 1-click deterministic UI/LLM tools. Add `studio/crates/studio-desktop/` (Tauri v2) wrapping `studio-core` and `studio/web/`. | Invoke a promoted deterministic tool with zero LLM tokens; launch and cleanly shut down the native desktop window reusing `studio-core` unchanged. |
 
@@ -605,7 +604,7 @@ Verified on the local host during architecture discovery:
 - **GPU / VRAM constraint**: `NVIDIA GeForce RTX 2070 with Max-Q Design` (8,192 MiB VRAM). No system CUDA toolkit (`nvcc`).
   - *Implication*: Install prebuilt CUDA PyTorch/CTranslate2 wheels inside `plugins/speech/.venv`, run inference in bounded batch sizes, and always terminate the worker process after each job so VRAM returns to `0 MiB`.
 - **LaTeX availability**: `latex` / `pdflatex` / `dvisvgm` are not installed on the host.
-  - *Implication*: Skia `animator/` uses matplotlib's bundled Computer Modern mathtext with zero LaTeX needed. For Manim, default to `Text`/SVG math initially and optionally install a portable TinyTeX strictly inside `plugins/renderers/manim/` when full `MathTex` compilation of legacy `CircleTheorems/` scripts is desired.
+  - *Implication*: Skia `animator/` uses matplotlib's bundled Computer Modern mathtext with zero LaTeX needed. For Manim, default to `Text`/SVG math initially and optionally install a portable TinyTeX strictly inside `plugins/renderers/manim/` when full `MathTex` compilation of legacy `projects/archived-manim/CircleTheorems/` scripts is desired.
 - **`animator/primitives.py` aspect-ratio assumption**: `FRAME_HEIGHT = 8.0` and `stroke_px = 5.4 * (self.height / 1080.0)` assume landscape `16:9` framing.
   - *Implication*: Fix this in **M0** before generating any `9:16` vertical chapters.
 - **API keys detected in environment**: `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` are already configured; `studio-core` reads them automatically without committing secrets.

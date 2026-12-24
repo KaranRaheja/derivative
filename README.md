@@ -7,7 +7,7 @@ The repository contains:
 - **`animator/`**: a Python animation engine built on Skia. It uses matplotlib's Computer Modern mathtext, so LaTeX is not required, and ffmpeg for video encoding.
 - **`scenes/`**: finished animations built with the engine.
 - **`studio/`**: Derivative Studio, with a Rust backend and a React UI.
-- **`CircleTheorems/`, `AngleTheorems/`, `Indices/`**: the original Manim scripts.
+- **`Indices/`**: original Manim scripts on the laws of indices.
 
 ## Requirements
 
@@ -78,7 +78,7 @@ Subclass `Scene` and implement `construct()`. The [Skia Animator API reference](
 These scripts need [Manim](https://docs.manim.community/), which is not a dependency of this project. Scripts that use `MathTex` or `Tex` also need LaTeX. With Manim installed:
 
 ```bash
-manim -pql CircleTheorems/angleAtCenter.py CreateCircle
+manim -pql Indices/powerOf0.py CreatePowers
 ```
 
 ## Project layout
@@ -91,7 +91,7 @@ styles/                  Style kits (colours and visual settings)
 studio/crates/           Rust backend: studio-core and studio-server
 studio/web/              React + TypeScript frontend
 docs/                    Design document
-CircleTheorems/, AngleTheorems/, Indices/   Manim scripts
+Indices/                 Manim scripts
 ```
 
 ## Checks

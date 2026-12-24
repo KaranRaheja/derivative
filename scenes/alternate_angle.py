@@ -82,7 +82,7 @@ def _angle_label(
 
 
 class AlternateAngleScene(Scene):
-    """Beat-by-beat recreation of CircleTheorems/alternateAngle.py (76.00 s)."""
+    """Beat-by-beat recreation of the archived Manim script alternateAngle.py (76.00 s)."""
 
     def construct(self) -> None:
         circle_radius = 3.0
