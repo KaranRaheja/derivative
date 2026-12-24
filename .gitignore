@@ -25,11 +25,8 @@ studio/web/dist/
 plugins/*/.venv/
 plugins/*/*/.venv/
 
-# Generated project artifacts
-projects/**/renders/
-projects/**/cache/
-projects/**/previews/
-projects/**/snapshots/
+# Studio projects (local only)
+/projects/
 
 # Local studio settings (may contain API key overrides)
 studio/studio_settings.json

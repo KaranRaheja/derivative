@@ -57,9 +57,7 @@ npm --prefix studio/web run dev
 | `STUDIO_PORT` | Server port (default: `4242`; the Vite proxy expects this value) |
 | `DERIVATIVE_ROOT` | Repository path, if starting the server from elsewhere |
 
-Projects are saved as plain files in `projects/<slug>/`, and local settings in `studio/studio_settings.json`, which is ignored by git.
-
-A sample project, [`gcse-circle-theorem-q16`](projects/gcse-circle-theorem-q16), is included: a 16:9 lesson on the angle in a semicircle, with its script, storyboard, timeline and generated `scene.py`. Previews and renders are not committed, so render it in the studio to see the video.
+Projects are saved as plain files in `projects/<slug>/`, and local settings in `studio/studio_settings.json`. Both are ignored by git.
 
 ### Status
 
@@ -90,7 +88,6 @@ animator/                Skia animation engine
 scenes/                  Skia scenes
 plugins/renderers/skia/  Adapter the studio uses to render scenes
 styles/                  Style kits (colours and visual settings)
-projects/                Studio projects, including a sample
 studio/crates/           Rust backend: studio-core and studio-server
 studio/web/              React + TypeScript frontend
 docs/                    Design document
