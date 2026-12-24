@@ -1,0 +1,15 @@
+{
+  "id": "classic-dark-math",
+  "name": "Classic Dark Math",
+  "bg": "#10141E",
+  "gridMinor": "#1D2434",
+  "gridMajor": "#293349",
+  "ink": "#E6ECF5",
+  "accent": "#F06D68",
+  "secondary": "#4ADE80",
+  "tertiary": "#60A5FA",
+  "highlight": "#FBBF24",
+  "strokeWidth": 3.8,
+  "showGrid": true,
+  "transparent": false
+}

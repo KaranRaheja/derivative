@@ -1,0 +1,15 @@
+{
+  "id": "chalkboard",
+  "name": "Studio Chalkboard",
+  "bg": "#192622",
+  "gridMinor": "#22342E",
+  "gridMajor": "#2D443D",
+  "ink": "#F1F3EB",
+  "accent": "#F87171",
+  "secondary": "#86EFAC",
+  "tertiary": "#7DD3FC",
+  "highlight": "#F59E0B",
+  "strokeWidth": 4.4,
+  "showGrid": false,
+  "transparent": false
+}

@@ -12,3 +12,24 @@ venv/
 .DS_Store
 Thumbs.db
 .sync/
+
+# Rust studio backend
+studio/target/
+
+# Studio frontend
+studio/web/node_modules/
+studio/web/dist/
+*.tsbuildinfo
+
+# Isolated plugin virtualenvs & caches
+plugins/*/.venv/
+plugins/*/*/.venv/
+
+# Generated project artifacts
+projects/**/renders/
+projects/**/cache/
+projects/**/previews/
+projects/**/snapshots/
+
+# Local studio settings (may contain API key overrides)
+studio/studio_settings.json

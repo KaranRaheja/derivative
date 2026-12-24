@@ -1,0 +1,15 @@
+{
+  "id": "warm-graph-paper",
+  "name": "Warm Graph Paper",
+  "bg": "#F5F3EC",
+  "gridMinor": "#DCE5E8",
+  "gridMajor": "#CAD6DB",
+  "ink": "#3A3E45",
+  "accent": "#E04F44",
+  "secondary": "#389858",
+  "tertiary": "#2D76CE",
+  "highlight": "#E8A000",
+  "strokeWidth": 3.8,
+  "showGrid": true,
+  "transparent": false
+}

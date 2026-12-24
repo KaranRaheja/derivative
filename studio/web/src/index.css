@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --studio-bg: #141414;
+  --studio-dot: #242424;
+  --studio-panel: rgba(24, 24, 24, 0.96);
+  --studio-elev: #222222;
+  --studio-border: #2b2b2b;
+  --studio-fg: #e5e5e5;
+  --studio-muted: #9d9d9d;
+  --studio-blue: #3794ff;
+  --studio-coral: #f85149;
+  --studio-emerald: #3fb950;
+  --studio-gold: #d29922;
+  --studio-purple: #a371f7;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--studio-bg);
+    color: var(--studio-fg);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+.studio-dot-bg {
+  background-color: var(--studio-bg);
+  background-image: radial-gradient(var(--studio-dot) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}
+
+.studio-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.studio-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.studio-checker {
+  background-image:
+    linear-gradient(45deg, #2a2a2a 25%, transparent 25%),
+    linear-gradient(-45deg, #2a2a2a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2a2a2a 75%),
+    linear-gradient(-45deg, transparent 75%, #2a2a2a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #1e1e1e;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #383838;
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+.callout-tag {
+  position: absolute;
+  transform: translate(-10px, -50%);
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #141414;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  border: 1.5px solid #fff;
+  white-space: nowrap;
+  transition: box-shadow 120ms ease;
+}
+
+.callout-tag.hovered {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 5px 14px rgba(0, 0, 0, 0.45);
+}
+
+.callout-tag.selected {
+  box-shadow: 0 0 0 2px #141414, 0 0 0 4.5px #d29922, 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+.callout-tag.ghost {
+  opacity: 0.42;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+@keyframes micPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.mic-pulse {
+  animation: micPulse 1s ease-in-out infinite;
+}

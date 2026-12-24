@@ -14,6 +14,7 @@ from .animations import (
     Write,
 )
 from .easing import BLACK, GREEN, GREY, RED, YELLOW, lerp, lerp_color, lerp_vec, linear, smooth, there_and_back
+from .effects import StyleEffects
 from .primitives import (
     AnnularSector,
     Arc,
@@ -29,12 +30,14 @@ from .primitives import (
     TextLabel,
 )
 from .scene import Scene
+from .timeline import BeatTiming, SpanTiming, TimelineContext
 
 __all__ = [
     "Animation",
     "AnnularSector",
     "Arc",
     "BLACK",
+    "BeatTiming",
     "Circle",
     "Create",
     "Dot",
@@ -57,7 +60,10 @@ __all__ = [
     "RoundedBox",
     "ScaleToZero",
     "Scene",
+    "SpanTiming",
+    "StyleEffects",
     "TextLabel",
+    "TimelineContext",
     "Uncreate",
     "Unwrite",
     "Write",

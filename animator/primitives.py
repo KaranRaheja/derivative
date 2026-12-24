@@ -9,6 +9,7 @@ import numpy as np
 import skia
 
 from .easing import GREY, RED, extract_subpath, lerp_color, skia_color
+from .effects import StyleEffects, make_sketch_path_effect
 from .math_text import BASE_FONT_PT_AT_1080P, build_math_glyph_paths, build_math_path
 
 _UI_TYPEFACE_CACHE: dict[bool, skia.Typeface] = {}
@@ -63,14 +64,35 @@ def interior_sector_angles(center: np.ndarray, p1: np.ndarray, p2: np.ndarray) -
 class Viewport:
     width: int
     height: int
+    style_effects: StyleEffects | None = None
+
+    @property
+    def short_side(self) -> int:
+        return min(self.width, self.height)
+
+    @property
+    def scale_1080p(self) -> float:
+        return self.short_side / 1080.0
 
     @property
     def px_per_unit(self) -> float:
-        return self.height / FRAME_HEIGHT
+        return self.short_side / FRAME_HEIGHT
 
     @property
     def stroke_px(self) -> float:
-        return 5.4 * (self.height / 1080.0)
+        return 5.4 * self.scale_1080p
+
+    @property
+    def world_width(self) -> float:
+        return self.width / self.px_per_unit
+
+    @property
+    def world_height(self) -> float:
+        return self.height / self.px_per_unit
+
+    @property
+    def is_portrait(self) -> bool:
+        return self.height > self.width
 
     def to_screen(self, pt: np.ndarray) -> tuple[float, float]:
         s = self.px_per_unit
@@ -78,6 +100,58 @@ class Viewport:
 
     def stroke_width_px(self, manim_stroke_width: float) -> float:
         return manim_stroke_width * (self.stroke_px / DEFAULT_STROKE_WIDTH)
+
+
+def _geom_seed(tag: int, *values: float) -> int:
+    acc = (tag * 2654435761) & 0x7FFFFFFF
+    for v in values:
+        q = int(round(float(v) * 1000.0)) & 0xFFFFFFFF
+        acc = ((acc * 1664525) + q + 1013904223) & 0x7FFFFFFF
+    return acc if acc != 0 else 1
+
+
+def _apply_sketch_paint(paint: skia.Paint, vp: Viewport, seed: int) -> None:
+    fx = vp.style_effects
+    if fx is None or fx.sketchiness <= 0.01:
+        return
+    pe = make_sketch_path_effect(fx.sketchiness, vp.scale_1080p, seed=seed)
+    if pe is not None:
+        paint.setPathEffect(pe)
+
+
+def _draw_sketched_path(
+    canvas: skia.Canvas,
+    path: skia.Path,
+    paint: skia.Paint,
+    color: tuple[int, int, int],
+    opacity: float,
+    vp: Viewport,
+    seed: int,
+) -> None:
+    _apply_sketch_paint(paint, vp, seed)
+    canvas.drawPath(path, paint)
+    fx = vp.style_effects
+    if fx is not None and fx.sketchiness > 0.35:
+        sk = fx.sketchiness
+        pe2 = make_sketch_path_effect(sk, vp.scale_1080p, seed=seed + 17)
+        if pe2 is not None:
+            angle = ((seed % 360) * math.pi) / 180.0
+            mag = 0.6 * sk * vp.scale_1080p
+            dx = math.cos(angle) * mag
+            dy = math.sin(angle) * mag
+            paint2 = skia.Paint(
+                AntiAlias=True,
+                Style=skia.Paint.kStroke_Style,
+                StrokeWidth=paint.getStrokeWidth(),
+                StrokeCap=paint.getStrokeCap(),
+                StrokeJoin=paint.getStrokeJoin(),
+                Color=skia_color(color, opacity * 0.28 * sk),
+            )
+            paint2.setPathEffect(pe2)
+            canvas.save()
+            canvas.translate(dx, dy)
+            canvas.drawPath(path, paint2)
+            canvas.restore()
 
 
 class Mobject:
@@ -178,8 +252,9 @@ class Circle(Mobject):
             StrokeCap=skia.Paint.kRound_Cap,
             Color=skia_color(self.color, self.opacity),
         )
+        seed = _geom_seed(1, self.center[0], self.center[1], self.radius)
         self._begin_transform(canvas, vp)
-        canvas.drawPath(path, paint)
+        _draw_sketched_path(canvas, path, paint, self.color, self.opacity, vp, seed)
         canvas.restore()
 
 
@@ -235,8 +310,9 @@ class Line(Mobject):
             StrokeCap=skia.Paint.kRound_Cap,
             Color=skia_color(self.color, self.opacity),
         )
+        seed = _geom_seed(2, self.start[0], self.start[1], self.end[0], self.end[1])
         self._begin_transform(canvas, vp)
-        canvas.drawPath(path, paint)
+        _draw_sketched_path(canvas, path, paint, self.color, self.opacity, vp, seed)
         canvas.restore()
 
 
@@ -286,8 +362,9 @@ class Arc(Mobject):
             StrokeCap=skia.Paint.kRound_Cap,
             Color=skia_color(self.color, self.opacity),
         )
+        seed = _geom_seed(3, self.center[0], self.center[1], self.radius, self.start_angle, self.angle)
         self._begin_transform(canvas, vp)
-        canvas.drawPath(path, paint)
+        _draw_sketched_path(canvas, path, paint, self.color, self.opacity, vp, seed)
         canvas.restore()
 
 
@@ -431,8 +508,15 @@ class RightAngle(Mobject):
             StrokeJoin=skia.Paint.kMiter_Join,
             Color=skia_color(self.color, self.opacity),
         )
+        seed = _geom_seed(
+            4,
+            self.vertex[0],
+            self.vertex[1],
+            self._base_points[0][0],
+            self._base_points[2][1],
+        )
         self._begin_transform(canvas, vp)
-        canvas.drawPath(path, paint)
+        _draw_sketched_path(canvas, path, paint, self.color, self.opacity, vp, seed)
         canvas.restore()
 
 
@@ -454,7 +538,7 @@ class MathLabel(Mobject):
         self.write_fill_alpha: float = 1.0
 
     def _get_path_and_size(self, vp: Viewport) -> tuple[skia.Path, float, float]:
-        pt_size = BASE_FONT_PT_AT_1080P * self.font_scale * (vp.height / 1080.0)
+        pt_size = BASE_FONT_PT_AT_1080P * self.font_scale * vp.scale_1080p
         return build_math_path(self.tex, pt_size)
 
     def world_size(self, vp: Viewport) -> tuple[float, float]:
@@ -507,7 +591,7 @@ class MathLabel(Mobject):
             spaint = skia.Paint(
                 AntiAlias=True,
                 Style=skia.Paint.kStroke_Style,
-                StrokeWidth=2.0 * (vp.height / 1080.0),
+                StrokeWidth=2.0 * vp.scale_1080p,
                 StrokeCap=skia.Paint.kRound_Cap,
                 StrokeJoin=skia.Paint.kRound_Join,
                 Color=skia_color(self.color, stroke_a),
@@ -551,7 +635,7 @@ class RichMathLabel(Mobject):
         self.highlight_amount: float = 0.0
 
     def _get_glyphs_and_size(self, vp: Viewport) -> tuple[list[skia.Path], float, float]:
-        pt_size = BASE_FONT_PT_AT_1080P * self.font_scale * (vp.height / 1080.0)
+        pt_size = BASE_FONT_PT_AT_1080P * self.font_scale * vp.scale_1080p
         return build_math_glyph_paths(self.tex, pt_size)
 
     def move_to(self, pt: tuple[float, float] | np.ndarray) -> RichMathLabel:
@@ -610,7 +694,7 @@ class RichMathLabel(Mobject):
                 spaint = skia.Paint(
                     AntiAlias=True,
                     Style=skia.Paint.kStroke_Style,
-                    StrokeWidth=2.0 * (vp.height / 1080.0),
+                    StrokeWidth=2.0 * vp.scale_1080p,
                     StrokeCap=skia.Paint.kRound_Cap,
                     StrokeJoin=skia.Paint.kRound_Join,
                     Color=skia_color(c, stroke_a),
@@ -651,7 +735,7 @@ class TextLabel(Mobject):
 
     def _make_font(self, vp: Viewport) -> skia.Font:
         tf = _get_ui_typeface(self.bold)
-        return skia.Font(tf, self.pt_at_1080p * (vp.height / 1080.0))
+        return skia.Font(tf, self.pt_at_1080p * vp.scale_1080p)
 
     def world_bounds(self, vp: Viewport) -> tuple[float, float, float, float]:
         font = self._make_font(vp)
@@ -756,6 +840,12 @@ class RoundedBox(Mobject):
                 StrokeWidth=vp.stroke_width_px(self.stroke_width),
                 Color=skia_color(self.stroke_color, self.opacity),
             )
-            canvas.drawRRect(rrect, spaint)
+            if vp.style_effects is not None and vp.style_effects.sketchiness > 0.01:
+                rpath = skia.Path()
+                rpath.addRRect(rrect)
+                seed = _geom_seed(5, self.center[0], self.center[1], self.width, self.height)
+                _draw_sketched_path(canvas, rpath, spaint, self.stroke_color, self.opacity, vp, seed)
+            else:
+                canvas.drawRRect(rrect, spaint)
 
         canvas.restore()

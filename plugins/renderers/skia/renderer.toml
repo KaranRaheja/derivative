@@ -1,0 +1,15 @@
+id = "skia"
+name = "Skia Animator"
+language = "python"
+command = ["uv", "run", "--project", ".", "python", "plugins/renderers/skia/adapter.py"]
+file_extension = ".py"
+
+[capabilities]
+range_preview = true
+keyframes = true
+transparent_alpha = true
+custom_dimensions = true
+
+[llm_context]
+prompt_docs = ["plugins/renderers/skia/API.md"]
+reference_examples = ["scenes/question_16.py", "scenes/alternate_angle.py"]

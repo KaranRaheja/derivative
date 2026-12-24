@@ -1,0 +1,15 @@
+{
+  "id": "transparent-overlay",
+  "name": "Transparent Overlay",
+  "bg": "transparent",
+  "gridMinor": "rgba(148,163,184,0.16)",
+  "gridMajor": "rgba(148,163,184,0.28)",
+  "ink": "#F8FAFC",
+  "accent": "#F87171",
+  "secondary": "#4ADE80",
+  "tertiary": "#60A5FA",
+  "highlight": "#FBBF24",
+  "strokeWidth": 4.2,
+  "showGrid": false,
+  "transparent": true
+}
